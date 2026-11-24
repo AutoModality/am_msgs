@@ -1,7 +1,22 @@
 string plan_id_hint  # optional filename base; empty = derived from XML content
 string plan_content  # raw XML
+
+# Optional world model, delivered together with the plan. Empty world_model_path
+# means this load carries no world model (the currently active one is kept).
+string world_model_id
+string world_model_version_id
+string world_model_sha256
+string world_model_path  # verified file under the bridge artifact cache directory
+
+# Optional start pose override in Asset_Frame. Ignored unless has_start_pose.
+bool has_start_pose
+float64 start_x
+float64 start_y
+float64 start_heading_deg
 ---
 bool success
 string reason
 string plan_id
 brain_box_msgs/MissionStatus status
+string world_model_id          # active world model after this load
+string world_model_version_id
